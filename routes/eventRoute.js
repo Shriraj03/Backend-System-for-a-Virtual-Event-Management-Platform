@@ -18,6 +18,6 @@ router.get("/:id", validateJWT, adminOnly, GetEventById);
 router.post("", validateJWT, adminOnly, CreateEvents);
 router.put("/:id", validateJWT, adminOnly, UpdateEvent);
 router.delete("/:id", validateJWT, adminOnly, DeleteEvent);
-router.get("/:id/participants", validateJWT, adminOnly, GetParticipants);
+//router.get("/:id/participants", validateJWT, adminOnly, GetParticipants);
 
 module.exports = router;

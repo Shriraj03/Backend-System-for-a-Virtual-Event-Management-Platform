@@ -7,7 +7,9 @@ const app = express();
 
 // ====== Config ======
 const PORT = process.env.PORT || 3000;
-const MONGO_URI = process.env.MongodbURI;
+//const MONGO_URI = process.env.MONGO_URI;
+const MONGO_URI = process.env.NODE_ENV === 'test' ? process.env.MONGO_URI_TEST : process.env.MONGO_URI;
+
 
 // ====== Middleware ======
 app.use(express.json());
@@ -29,6 +31,8 @@ app.use('/events', eventRouter);
 app.use('/registration', registrationRouter);
 
 // ====== MongoDB connection and start server ======
+
+if (process.env.NODE_ENV !== 'test') {
 mongoose.connect(MONGO_URI, {
     useNewUrlParser: true,
     useUnifiedTopology: true
@@ -42,6 +46,7 @@ mongoose.connect(MONGO_URI, {
 .catch((err) => {
     console.error('MongoDB connection error:', err);
 });
+}
 
 // ====== Export app (optional if needed elsewhere) ======
 module.exports = app;

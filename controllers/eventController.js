@@ -91,22 +91,22 @@ const GetEventById= async(req,res)=>{
     }
 }
 // get participants for an event
-const GetParticipants= async(req,res)=>{
-    try{
-        const eventId = req.params.id;
-        const event= await eventmodel
-        .findById(eventId);
-        if (!event) {
-            return res.status(404).json({ message: "Event not found" });
-          }
-        return res.status(200).json({
-            participants: event.participant
-          });
-    }
-    catch(err){
-        return res.status(500).json({ message: "Server error", error: err.message });
-    }
-}
+// const GetParticipants= async(req,res)=>{
+//     try{
+//         const eventId = req.params.id;
+//         const event= await eventmodel
+//         .findById(eventId);
+//         if (!event) {
+//             return res.status(404).json({ message: "Event not found" });
+//           }
+//         return res.status(200).json({
+//             participants: event.participant
+//           });
+//     }
+//     catch(err){
+//         return res.status(500).json({ message: "Server error", error: err.message });
+//     }
+// }
 
-module.exports={CreateEvents,UpdateEvent,DeleteEvent,GetEvents,GetEventById,GetParticipants};
+module.exports={CreateEvents,UpdateEvent,DeleteEvent,GetEvents,GetEventById};
 
